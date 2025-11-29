@@ -1,0 +1,84 @@
+name: Deploy backend to Hugging Face Space
+
+on:
+  push:
+    branches:
+      - main  # Change if your default branch is different
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Debug Environment
+        run: |
+          echo "GitHub Workspace: $GITHUB_WORKSPACE"
+          echo "Current directory: $(pwd)"
+          ls -la
+          echo "Backend directory contents:"
+          ls -la backend/
+
+      - name: Set up Git
+        run: |
+          echo "Setting up Git configuration..."
+          git config --global user.name "Dhiman07-cyber"
+          git config --global user.email "your-email@example.com"
+          git config --list
+
+      - name: Push backend/ to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GIT_ASKPASS: echo
+          GIT_USERNAME: ${{ secrets.HF_TOKEN }}
+          GIT_PASSWORD: ${{ secrets.HF_TOKEN }}
+        run: |
+          echo "Starting Hugging Face deployment..."
+          echo "Cloning Hugging Face repository..."
+          set -x  # Enable command printing
+          
+          git clone "https://huggingface.co/spaces/Ndg07/ASTROIQ" hf-space
+          
+          echo "Checking cloned repository:"
+          ls -la hf-space/
+
+          echo "Syncing backend folder..."
+          rsync -av --delete --exclude='.git' ./backend/ hf-space/
+          
+          echo "Checking synced contents:"
+          ls -la hf-space/
+
+          cd hf-space
+          echo "Current directory (should be hf-space):"
+          pwd
+          
+          echo "Git status:"
+          git status
+
+          echo "Adding files to Git..."
+          git add .
+          
+          echo "Committing changes..."
+          git commit -m "Auto-update backend from GitHub" || echo "Nothing to commit"
+          
+          echo "Pushing changes..."
+          git push
+          
+          echo "Deployment completed!"
+          set +x  # Disable command printing
+
+      - name: Debug on failure
+        if: failure()
+        run: |
+          echo "Deployment failed. Debugging information:"
+          echo "Current directory: $(pwd)"
+          echo "Repository contents:"
+          ls -la
+          if [ -d "hf-space" ]; then
+            echo "HF space directory contents:"
+            ls -la hf-space/
+            echo "Git status in HF space:"
+            cd hf-space && git status
+          fi

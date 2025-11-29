@@ -32,7 +32,7 @@ const routerOptions = {
 };
 
 // Firebase auth user key in localStorage
-const AUTH_USER_KEY = 'firebase:authUser:AIzaSyDgMXWlk9cBCCO4cHtQMm0dZC_TpNzGIXA:[DEFAULT]';
+const AUTH_USER_KEY = `firebase:authUser:${import.meta.env.VITE_FIREBASE_API_KEY}:[DEFAULT]`;
 const LOCAL_USER_KEY = 'localUser';
 
 // Check if user is authenticated by checking localStorage directly

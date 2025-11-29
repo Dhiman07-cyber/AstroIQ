@@ -85,7 +85,7 @@ export default function Chat() {
   // Load user name and check authentication
   useEffect(() => {
     const checkAuthStatus = () => {
-      const firebaseUser = localStorage.getItem('firebase:authUser:AIzaSyDgMXWlk9cBCCO4cHtQMm0dZC_TpNzGIXA:[DEFAULT]');
+      const firebaseUser = localStorage.getItem(`firebase:authUser:${import.meta.env.VITE_FIREBASE_API_KEY}:[DEFAULT]`);
       const localUser = localStorage.getItem('localUser');
       const currentUser = user || (firebaseUser ? JSON.parse(firebaseUser) : null) || (localUser ? JSON.parse(localUser) : null);
       

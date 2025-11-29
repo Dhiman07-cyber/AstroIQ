@@ -104,7 +104,7 @@ export default function Layout() {
   useEffect(() => {
     // Check authentication status
     const checkAuthStatus = () => {
-      const firebaseUser = localStorage.getItem('firebase:authUser:AIzaSyDgMXWlk9cBCCO4cHtQMm0dZC_TpNzGIXA:[DEFAULT]');
+      const firebaseUser = localStorage.getItem(`firebase:authUser:${import.meta.env.VITE_FIREBASE_API_KEY}:[DEFAULT]`);
       const localUser = localStorage.getItem('localUser');
       const user = auth.currentUser || (firebaseUser ? JSON.parse(firebaseUser) : null) || (localUser ? JSON.parse(localUser) : null);
       

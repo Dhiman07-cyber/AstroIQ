@@ -9,7 +9,7 @@ import { cn } from '../../lib/utils';
 
 // Auth-related keys in localStorage to clear on logout
 const AUTH_KEYS = [
-  'firebase:authUser:AIzaSyDgMXWlk9cBCCO4cHtQMm0dZC_TpNzGIXA:[DEFAULT]', 
+  `firebase:authUser:${import.meta.env.VITE_FIREBASE_API_KEY}:[DEFAULT]`, 
   'localUser',
   'chatHistory',
   'userName'

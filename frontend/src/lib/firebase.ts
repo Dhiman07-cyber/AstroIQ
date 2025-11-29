@@ -32,7 +32,7 @@ import { randomUUID } from './utils';
 // Your web app's Firebase configuration
 const firebaseConfig = {
   // Default development configuration - REPLACE THESE IN PRODUCTION
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyDxxx_demo_key_xxx",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "demo_api_key_replace_in_production",
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "demo-project.firebaseapp.com",
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "demo-project",
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "demo-project.appspot.com",

@@ -1,0 +1,60 @@
+# MOSDAC AI Assistant - Helpful Queries
+# This file contains sample queries to test both through the frontend AI assistant
+# and through the development tools (vector_store.py and view_vector_store.py)
+
+## General Rainfall Queries
+- "What is the average annual rainfall in North East India?"
+- "Compare rainfall data between North India and North East India"
+- "Show me the rainfall distribution across different states in India"
+- "Which region in India receives the highest rainfall?"
+- "What were the rainfall trends in India during the 2023 monsoon season?"
+
+## Region-Specific Queries
+- "How much rainfall did Meghalaya receive in August 2023?"
+- "What is the annual rainfall in Cherrapunji?"
+- "Compare rainfall between Assam and Meghalaya"
+- "What is the daily rainfall data for Delhi?"
+- "Show me rainfall patterns in South Peninsula during monsoon"
+
+## Technical/Dataset Queries
+- "What satellites are used to collect rainfall data?"
+- "How is rainfall data measured by MOSDAC?"
+- "What is the resolution of rainfall data available?"
+- "Show me the most recent rainfall data available"
+- "How accurate are INSAT-3D rainfall measurements?"
+
+## Seasonal/Temporal Queries
+- "How does rainfall vary between June and August in North India?"
+- "What was the rainfall distribution during 2023 monsoon?"
+- "Show me monthly rainfall data for North East India"
+- "Compare pre-monsoon and monsoon rainfall patterns"
+- "What are historical rainfall trends in Cherrapunji?"
+
+## Visualization-Focused Queries
+- "Visualize rainfall data for North East India"
+- "Show me a chart of rainfall distribution across Indian states"
+- "Can you plot the monthly rainfall data for 2023?"
+- "Display rainfall trends in Meghalaya over time"
+- "Show comparative rainfall visualization between regions"
+
+## Development Testing Commands
+# For vector_store_data.py (direct vector store access)
+python backend/app/utils/vector_store_data.py --display --query "rainfall data north east india" --limit 3
+python backend/app/utils/vector_store_data.py --display --query "rainfall cherrapunji" --limit 2
+python backend/app/utils/vector_store_data.py --display --query "annual rainfall comparison" --limit 3
+python backend/app/utils/vector_store_data.py --display --query "monsoon data" --limit 2
+python backend/app/utils/vector_store_data.py --display --query "satellite rainfall measurement" --limit 3
+
+# For view_vector_store.py (API access)
+python app/utils/view_vector_store.py --query "rainfall data north east india"
+python app/utils/view_vector_store.py --query "compare rainfall between regions"
+python app/utils/view_vector_store.py --query "how much rainfall does Cherrapunji get annually?"
+python app/utils/view_vector_store.py --query "what is the wettest place in India?"
+python app/utils/view_vector_store.py --query "how does rainfall vary across seasons in North East India?"
+
+# For view_vector_store.py visualization
+python app/utils/view_vector_store.py --visualization --region "North East India" --parameter "Rainfall"
+python app/utils/view_vector_store.py --visualization --region "North India" --parameter "Rainfall"
+python app/utils/view_vector_store.py --visualization --region "Meghalaya" --parameter "Rainfall"
+python app/utils/view_vector_store.py --visualization --region "South Peninsula" --parameter "Rainfall"
+python app/utils/view_vector_store.py --visualization --region "Central India" --parameter "Rainfall" 

@@ -1,0 +1,65 @@
+# MOSDAC AI Assistant - Additional Query Categories
+# Beyond rainfall data, these queries cover other aspects of ISRO's data and capabilities
+
+## Satellite & Remote Sensing Queries
+- "What satellites does ISRO currently have in orbit?"
+- "Tell me about INSAT-3D's capabilities"
+- "What is the resolution of Cartosat imagery?"
+- "How many earth observation satellites does ISRO operate?"
+- "What is the difference between RISAT and Oceansat?"
+
+## Climate & Environment Queries
+- "How is satellite data used to track deforestation in India?"
+- "What information can you provide about air quality monitoring from space?"
+- "How does ISRO monitor sea surface temperature?"
+- "Can satellite data predict droughts?"
+- "Show me information about glacial melting in the Himalayas"
+
+## Agricultural Applications
+- "How does ISRO satellite data help farmers?"
+- "What crop prediction models are available through MOSDAC?"
+- "Tell me about soil moisture monitoring from satellites"
+- "How accurate are crop yield predictions from satellite data?"
+- "What information do you have on crop health monitoring?"
+
+## Disaster Management
+- "How does ISRO help with cyclone forecasting?"
+- "What data is available for flood monitoring?"
+- "How quickly can ISRO provide data during natural disasters?"
+- "Tell me about forest fire detection using satellite data"
+- "What role does ISRO play in disaster response?"
+
+## Ocean & Marine Applications
+- "What information does ISRO provide about ocean color?"
+- "Tell me about sea surface temperature monitoring"
+- "How does ISRO track ocean currents?"
+- "What data is available about coastal erosion?"
+- "How accurate is ISRO's sea state forecasting?"
+
+## Technical & Data Science Queries
+- "What data formats are available for download from MOSDAC?"
+- "How can I access historical satellite imagery?"
+- "Tell me about the APIs available for accessing ISRO data"
+- "What machine learning applications are being developed with ISRO data?"
+- "How do I interpret INSAT-3D infrared imagery?"
+
+## Space Program & General Queries
+- "What are ISRO's major achievements in the past 5 years?"
+- "Tell me about the Chandrayaan missions"
+- "How does ISRO collaborate with other space agencies?"
+- "What are ISRO's future mission plans?"
+- "How do I apply for internships or jobs at ISRO?"
+
+## Educational & Research Queries
+- "What educational resources does ISRO provide for students?"
+- "How can researchers access ISRO's satellite data?"
+- "Tell me about ISRO's space science research programs"
+- "What academic partnerships does ISRO have?"
+- "How can schools participate in ISRO's outreach programs?"
+
+## Sample Development Testing Commands
+python app/utils/test_queries.py --query "What satellites does ISRO use for earth observation?"
+python app/utils/test_queries.py --query "How does ISRO monitor cyclones and predict their path?"
+python app/utils/test_queries.py --query "Tell me about INSAT-3D's capabilities"
+python app/utils/test_queries.py --query "How can satellite data help with agricultural planning?"
+python app/utils/test_queries.py --query "What is the role of MOSDAC in disaster management?" 
